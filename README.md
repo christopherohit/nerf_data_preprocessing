@@ -10,6 +10,19 @@ An audiovisual and facial geometry data preprocessing pipeline for talking-head 
 
 ---
 
+## Research Context
+
+Modular 10-stage audiovisual and 3D facial geometry preprocessing pipeline supporting speech-driven talking-head NeRF and 3D Gaussian Splatting training (used alongside [Hybrid-3DGS](https://github.com/christopherohit/Hybrid-3DGS), *MAPR 2026*).
+
+| Stage Group | Modules | Output Artifacts |
+| :--- | :--- | :--- |
+| **Audio & Mel Embeddings** | `wav2mel.py`, `extract_audio_visual.py` | `aud.wav`, mel-spectrograms, audiovisual features |
+| **Semantic Parsing** | `face_parsing/` (BiSeNet, `79999_iter.pth`) | `parsing/`, `torso_imgs/`, `gt_imgs/`, `face_mask/` |
+| **Landmarks & Dense Tracking** | MediaPipe FaceLandmarker, `cotracker/` | 68-point landmarks, filtered dense facial keypoints |
+| **3DMM Fitting & Calibration** | `face_tracking/` (BFM), `bundle_adjustment.py` | 3DMM shape/expression/pose parameters, `transforms.json` |
+
+---
+
 ## Pipeline Architecture
 
 ```mermaid
@@ -95,3 +108,19 @@ python process.py --path /path/to/video.mp4 --task -1 --resolution 512 --is_use_
 | `8` | 3DMM face tracking | Tracked pose & parameters (`face_tracking/`) |
 | `9` | Save camera & scene metadata | `transforms.json` |
 | `10` | Extract blendshapes | Blendshape coefficients |
+
+---
+
+## Related Publication & Citation
+
+Part of the data preparation workflow for our MAPR 2026 audio-driven head synthesis study ([Hybrid-3DGS](https://github.com/christopherohit/Hybrid-3DGS)):
+
+```bibtex
+@inproceedings{huynh2026integrating,
+  title={Integrating Temporal Supervision and Self-Attention for Audio-Driven Head Synthesis},
+  author={Huynh, Nhan-Trong and Tran, Nguyen N. D. and Huynh, Tuan-Anh and Nguyen, Hien D.},
+  booktitle={2026 International Conference on Multimedia Analysis and Pattern Recognition (MAPR)},
+  year={2026},
+  month={aug}
+}
+```
